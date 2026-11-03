@@ -1,0 +1,14 @@
+{
+  "file": "pink-passion-edit.mp4",
+  "type": "Silent editorial montage from generated still imagery",
+  "duration_seconds": 16.625,
+  "dimensions": "1280x720",
+  "source_images": [
+    "../images/hero-floral.webp",
+    "../images/bridal.webp",
+    "../images/facial.webp"
+  ],
+  "production": "FFmpeg: gentle image moves, text titles and cross-dissolves",
+  "audio": "none",
+  "not_actual_salon_footage": true
+}

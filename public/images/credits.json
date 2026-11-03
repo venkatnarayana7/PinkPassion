@@ -1,0 +1,25 @@
+{
+  "source": "OpenAI built-in image generation",
+  "credit": "AI-generated editorial imagery. Illustrative beauty imagery, not photographs of Pink Passion clients or salon work.",
+  "assets": [
+    {
+      "file": "beauty-hero.webp",
+      "prompt": "Use case: photorealistic-natural. Create a premium beauty campaign photograph for a refined Indian beauty parlour website. Portrait orientation 2:3. Close-up of a beautiful adult South Asian woman with deep brown eyes, rich warm skin, perfectly applied soft rose makeup, glossy muted pink lips, black hair slicked elegantly back, small gold earrings, bare shoulders. Dark wine burgundy seamless studio background. Face turned slightly to left, direct poised gaze, one hand lightly near chin. Dramatic soft sculptural studio light, extraordinary real skin detail, high-end editorial photograph, sophisticated fashion magazine aesthetic. No text, logo or watermark."
+    },
+    {
+      "file": "bridal-portrait.webp",
+      "prompt": "Use case: photorealistic-natural. Premium editorial Indian bridal beauty portrait for an elegant beauty parlour website. Portrait orientation 3:4. Adult South Asian bride wearing a deep burgundy silk sari with delicate gold embroidery and beautifully crafted traditional gold bridal jewelry, soft pink flawless bridal makeup with authentic natural skin texture. Hair in elegant updo, eyes softly looking down, delicate smile. Close head and shoulders crop, warm muted dark burgundy studio background, sculptural diffused studio lighting, luxurious restrained fashion magazine photography. No text, logo or watermark."
+    },
+    {
+      "file": "facial-treatment.webp",
+      "prompt": "Use case: photorealistic-natural. Premium editorial skincare treatment photograph for an elegant beauty parlour website. Portrait orientation 3:4. Adult South Asian woman reclining serenely with eyes closed, white towel headband and cream towel around shoulders, a beautician's gentle hands using a soft brush to apply pale facial mask to her cheek. Tight beautiful crop of face and hands, warm soft light, background out of focus in warm ivory and muted rose tones. Realistic skin texture, luxurious clean spa photography, understated calm beauty. No text, logo, watermark or brand."
+    }
+  ],
+  "hero_refinement": {
+    "file": "hero-floral.webp",
+    "source": "AI-generated editorial image using the supplied design references",
+    "description": "Eyes-closed South Asian beauty portrait with pink lilies, gold earrings and dark negative space",
+    "generated_with": "OpenAI image generation",
+    "not_actual_customer_or_salon_photograph": true
+  }
+}

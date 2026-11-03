@@ -1,0 +1,234 @@
+{
+  "settings": {
+    "business": {
+      "name": "Pink Passion",
+      "tagline": "Beauty is not just what you see, but how you feel.",
+      "phone": "090302 32131",
+      "whatsapp": "919030232131",
+      "address": "CPHX+X2 Thimmapuram, Pedagummuluru, Andhra Pradesh",
+      "maps": "https://www.google.com/maps/search/?api=1&query=CPHX%2BX2%20Thimmapuram%2C%20Pedagummuluru%2C%20Andhra%20Pradesh",
+      "mapEmbedUrl": "",
+      "hours": "",
+      "instagram": "",
+      "facebook": ""
+    },
+    "hero": {
+      "heading": "Your Beauty",
+      "accent": "Our Passion",
+      "subtitle": "A more confident, more beautiful you.",
+      "image": "/images/hero-floral.webp",
+      "cta": "Book Appointment"
+    },
+    "bridal": {
+      "heading": "For Your Most\nSpecial Moments",
+      "description": "From the first preparations to the final finishing touch, make space for yourself. Let us help you create a bridal look that feels beautifully, unmistakably you.",
+      "image": "/images/bridal.webp",
+      "services": "Bridal Makeup\nMehendi\nPre-Bridal Care\nOccasion Styling"
+    },
+    "about": {
+      "image": "",
+      "imageAlt": "Pink Passion beauty parlour interior",
+      "heading": "More Than a\nBeauty Parlour",
+      "description": "Beauty is personal. At Pink Passion, we make room for you to feel comfortable, express your style and enjoy a little time for yourself. Our ladies-only parlour brings beauty, hair and bridal care together with thoughtful personal attention.",
+      "values": "Care\nQuality\nHygiene\nComfort\nLadies-Only Environment"
+    }
+  },
+  "services": [
+    {
+      "id": "11adfb86-73a2-4721-95cc-1ce8988e64e9",
+      "title": "Acne Treatments",
+      "category": "Skin & Facial Care",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 0
+    },
+    {
+      "id": "348ad4a8-bd67-4fb8-b8a6-000c7ee2e7b8",
+      "title": "Facials",
+      "category": "Skin & Facial Care",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 1
+    },
+    {
+      "id": "79edde98-2675-4c51-a07d-3cfa3a68159e",
+      "title": "Skin Care",
+      "category": "Skin & Facial Care",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 2
+    },
+    {
+      "id": "e8e5bed5-9dcd-4018-bfc5-d4c40d670b85",
+      "title": "Blow Dry",
+      "category": "Hair Care & Styling",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 3
+    },
+    {
+      "id": "c03ec137-2d82-417b-bfd3-a139b34c5b6a",
+      "title": "Haircut",
+      "category": "Hair Care & Styling",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 4
+    },
+    {
+      "id": "0cbae65e-8676-4873-a0ea-3a2a13568f45",
+      "title": "Hairstyling",
+      "category": "Hair Care & Styling",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 5
+    },
+    {
+      "id": "57b9b64c-fee3-4faf-a489-33bd09d0a5b1",
+      "title": "Shampoo & Conditioning",
+      "category": "Hair Care & Styling",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 6
+    },
+    {
+      "id": "ee53c429-9f75-4d69-bb0c-8b7a2bf842e1",
+      "title": "Body Waxing",
+      "category": "Waxing & Grooming",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 7
+    },
+    {
+      "id": "52b6975c-2124-4bf3-b826-d224b3f28934",
+      "title": "Manicure",
+      "category": "Waxing & Grooming",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 8
+    },
+    {
+      "id": "959cbf5c-b275-4ce9-b1ba-4dc48e24d8ac",
+      "title": "Pedicure",
+      "category": "Waxing & Grooming",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 9
+    },
+    {
+      "id": "bb164de7-124f-4b16-8ce2-54a8b8139a6f",
+      "title": "Eyebrow Beautification",
+      "category": "Eyebrow Beautification",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 10
+    },
+    {
+      "id": "1ffc0bfd-ec46-42ce-a511-ae1bf0b0ecaf",
+      "title": "Eyebrow Shaping",
+      "category": "Eyebrow Beautification",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 11
+    },
+    {
+      "id": "00c12ebb-b532-4858-a648-29824386595e",
+      "title": "Eyebrow Threading",
+      "category": "Eyebrow Beautification",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 12
+    },
+    {
+      "id": "3b90f365-f4e5-486e-92b4-0c96ec6518af",
+      "title": "Bridal Services",
+      "category": "Bridal Services",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 13
+    },
+    {
+      "id": "2eb7b03a-6640-4e1d-b6c4-9d398a0cd3fc",
+      "title": "Make-up",
+      "category": "Bridal Services",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 14
+    },
+    {
+      "id": "e3ef34dd-3b1b-4d1f-9775-d653e23d5088",
+      "title": "Make-up Services",
+      "category": "Bridal Services",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 15
+    },
+    {
+      "id": "bf7340b9-ba33-44c6-961e-ff675fa6c8e2",
+      "title": "Wedding and Event Preparation",
+      "category": "Bridal Services",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 16
+    },
+    {
+      "id": "e549a911-711a-42c5-9bff-8cf5a8d5f82b",
+      "title": "Spa Services",
+      "category": "Special Treatments",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 17
+    },
+    {
+      "id": "09e7d8c5-6a1a-4939-a1f6-bafa42b0cb12",
+      "title": "Tanning",
+      "category": "Special Treatments",
+      "description": "",
+      "image": "",
+      "price": "",
+      "active": true,
+      "sort_order": 18
+    }
+  ],
+  "gallery": [],
+  "reviews": {
+    "rating": 4.5,
+    "review_count": 99,
+    "url": ""
+  }
+}

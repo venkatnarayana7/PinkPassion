@@ -1,0 +1,173 @@
+PINK PASSION — MANUAL SETUP AND HANDOVER
+Updated: 15 October 2026
+
+WHAT IS READY / WHAT IS STILL REQUIRED
+The source contains the React website, scroll intro, editable admin, image uploads,
+service management, slideshow, gallery, reviews and WhatsApp enquiry form.
+The current review preview uses default content. It has no connected Supabase.
+Cloudflare Pages deployment in your account, real backend verification, real shop
+photos, approved reviews and social URLs still need completing. Do not call the
+site fully live until the checks at the end are complete.
+
+1. EXTRACT AND RUN LOCALLY
+Unzip pink-passion-website.zip. Open the pink-passion folder in VS Code.
+Install Node.js 22 or newer. Open a terminal IN that folder:
+  npm install
+Copy .env.example to .env. Leave it out of Git.
+After completing section 2, enter your values:
+  VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+  VITE_SUPABASE_ANON_KEY=YOUR-PUBLIC-ANON-KEY
+  VITE_SITE_URL=https://YOUR-FINAL-DOMAIN
+Never use the service-role key, secret key or database password in these fields.
+  npm run dev
+Open the address printed by Vite. Restart Vite whenever .env changes.
+
+2. SUPABASE — NEW INSTALLATION
+Create your free project in your Supabase account. Save its database password
+privately. In SQL Editor, run these files individually, in this exact order:
+  supabase/migrations/001_initial.sql
+  supabase/seed.sql
+  supabase/migrations/002_about_photo_and_hero.sql
+  supabase/migrations/003_approved_testimonials.sql
+  supabase/migrations/004_owner_and_shop_slideshow.sql
+  supabase/migrations/005_shared_media_and_five_reviews.sql
+Wait for success after each file. Do not continue past an SQL error.
+These create the tables, private image buckets, admin allowlist and RLS policies.
+Do not disable RLS or make storage buckets public to fix an error.
+
+EXISTING INSTALLATION: run only migrations not already applied, in numeric order.
+Do not rerun 001, seed or earlier migrations against a populated database.
+Migration 004 sets the owner/contact details supplied for this project. Back up
+existing content before applying an upgrade. Check your executed SQL history.
+
+In Authentication settings, disable public email signups. Create an owner account
+in Authentication > Users with a strong password and confirmed email.
+Copy THAT account's user UUID. Run in SQL Editor (replace the sample text):
+  insert into private.admin_users (user_id)
+  values ('YOUR-ACTUAL-AUTH-USER-UUID')
+  on conflict do nothing;
+Merely having a Supabase login does not grant edit rights.
+Find the project URL and public anon key in your project's API settings.
+Use them in .env and, later, Cloudflare Pages environment variables.
+
+3. GITHUB AND CLOUDFLARE PAGES
+Create a private GitHub repository and upload the contents of the pink-passion
+folder. Include src, public, scripts, supabase, package files and configuration.
+Do NOT upload .env, node_modules, dist or passwords. The included .gitignore helps.
+Create a Pages project in your Cloudflare account and connect that repository.
+Use these build settings:
+  Framework: Vite (or no preset with the settings below)
+  Build command: npm run build
+  Output directory: dist
+  Root directory: leave empty if package.json is at repository root;
+                  otherwise set it to the actual pink-passion subfolder.
+Add environment variables BEFORE the production build:
+  NODE_VERSION=22
+  VITE_SUPABASE_URL=your actual project URL
+  VITE_SUPABASE_ANON_KEY=your actual public anon key
+  VITE_SITE_URL=https://your exact final domain (no trailing slash)
+Do not copy the test-only key used in development verification.
+Deploy. Add your domain under the Pages project's Custom domains settings and
+follow Cloudflare's DNS instructions. If starting with the pages.dev address,
+use it as VITE_SITE_URL, then update the variable and rebuild for your domain.
+Vite variables are included at build time: changing them REQUIRES a new build.
+Set Supabase Authentication Site URL to your final HTTPS origin.
+If a particular dashboard label has changed, locate the equivalent setting.
+
+4. OPEN THE OWNER DASHBOARD
+Go directly to https://YOUR-DOMAIN/admin and sign in with the allowlisted owner.
+Bookmark this URL. It is intentionally absent from the public footer.
+If you see 'Connect your dashboard', the deployed build has no Supabase values:
+set the Pages variables and redeploy.
+If access is denied, compare the signed-in user's UUID with private.admin_users.
+If saving fails, read the error. Confirm all five migrations and table policies.
+Never solve access errors by removing security policies.
+
+5. EDIT THE BUSINESS ONCE
+Business: name, owner, logo, phone, WhatsApp, address, map links, hours and socials.
+Shared settings update the header/footer and relevant pages after Save & publish.
+Changing Phone also updates WhatsApp. Ten-digit Indian numbers get country code 91.
+If WhatsApp uses a different number, override that field AFTER editing Phone.
+Changing Address regenerates directions and clears the old custom map embed.
+Verify the pin manually. If needed paste the correct Google Maps directions URL
+and the HTTPS iframe src from Google Maps > Share > Embed a map.
+Logo: upload PNG/JPEG/WebP. It replaces the logo in header, footer and intro.
+Remove it to restore the built-in lotus. Check a wide logo on a phone before launch.
+Enter actual Instagram/Facebook/YouTube profile URLs; blank fields hide the icons.
+
+6. UPLOAD THE REAL CONTENT
+Hero: headline, subtitle, CTA label and opening/hero photo.
+Images: six homepage category photos, About introductory photo and booking banner.
+  Empty image settings retain the current fallback images.
+Services: add/edit/delete/reorder; active toggle controls visibility; prices optional.
+  Individual service images are separate from homepage category-card images.
+Gallery: upload real photos, set category/title, reorder and activate them.
+Bridal: heading, description, image and service list.
+About: description, values and up to three REAL shop photos with alt descriptions.
+  Those photos are shared by Home and About; empty slots are skipped.
+  With two or three photos, rotation runs every 5.5 seconds and has pause/next/
+  previous controls. Focus, reduced-motion settings and hidden tabs pause rotation.
+Reviews: enter up to five exact authentic quotes and approved display names.
+  Keep permission/source evidence privately; add original URLs where available.
+  Home shows the first three; About shows up to five. With no quotes, cards hide.
+  Confirm authenticity before publishing. Do not use sample/test quotes.
+  Update aggregate Google rating/count and the exact review-profile URL.
+Uploads accept JPEG/PNG/WebP up to 12 MB, re-encode to WebP and resize automatically.
+Describe image content in alt text. Do not present editorial imagery as actual work.
+Click Save & publish after each settings section; wait for the success notice.
+
+7. APPOINTMENTS AND ENQUIRIES
+Service cards open categories. A named service opens consultation with it selected.
+Visitors can select multiple services and provide preferred date/time and notes.
+Continue on WhatsApp prepares ONE message; the visitor must press Send in WhatsApp.
+The site does not automatically send messages, take payment, reserve a slot or store
+lead records in a database. Confirm bookings directly with the customer.
+
+8. LAUNCH CHECKS — USE THE REAL DEPLOYED SITE
+Check at 360px, 390px, tablet and desktop widths:
+- Intro portrait, scroll transitions, skip and reduced-motion setting.
+- Service cards, all category links and multiple-service enquiry details.
+- Correct WhatsApp recipient and phone target. Send a test only if you intend to.
+- Gallery filters/lightbox, close, next/previous and mobile swipe.
+- Real map pin/directions. Map loads only after visitor clicks its load button.
+- Three shop photos, auto rotation, pause and manual navigation.
+- Header/footer logo, social links and bottom-right agency credit.
+- Owner login, save/reload, add/edit/reorder/delete and image uploads.
+- Logout and confirm unauthenticated visitors cannot edit; test a non-admin account.
+- In an incognito window confirm published uploads load and inactive content hides.
+- Review /privacy and /terms against actual business practices. Have the owner
+  approve them and obtain local legal advice as appropriate; no legal guarantee.
+- Confirm canonical URLs, /robots.txt and /sitemap.xml use the final domain.
+- Verify HTTPS and direct links to /about, /services, /contact and /admin.
+The previous browser tests used mocked backend responses. Recent UI changes were
+build-checked but have not received fresh browser verification. Run the live checks.
+
+9. TROUBLESHOOTING AND MAINTENANCE
+npm run build must succeed before deploying. For automated frontend tests see
+TESTING.md and playwright.config.ts; tests are not a substitute for live RLS checks.
+Storage problems: verify migrations 002, 004 and 005, private buckets and admin UUID.
+Wrong phone/map: update Business and Save & publish; reload the public page.
+Old website after code change: check successful Pages deployment, then hard refresh.
+Missing reviews/socials: enter genuine content/URLs; empty fields are hidden by design.
+Upload abandoned/replaced files can remain private and unreferenced; clean them in
+Supabase Storage after confirming no content references them. Keep regular backups.
+Lost password: use your Supabase dashboard to manage/reset the owner account; the
+website does not currently provide a public password-recovery workflow.
+Revoke an owner by removing their UUID from private.admin_users.
+Never share passwords or commit secrets. Monitor free-plan quotas in both providers.
+
+SOURCE OF TRUTH
+README.md: architecture and deployment details.
+TESTING.md: what was actually tested and outstanding acceptance checks.
+.env.example: variable names only.
+supabase/migrations: security and schema changes; do not edit applied migrations.
+
+26 OCTOBER UPDATE — HERO ENQUIRY POPUP
+The compact enquiry popup opens 650ms after the homepage hero text is visible.
+It opens once per homepage visit (refreshing or revisiting Home resets this).
+Skip Intro also reaches this trigger. The hero Book Appointment button reopens it.
+Close with X, Escape, backdrop or Continue exploring. The compact form asks for
+name, phone and an optional message, and uses the global WhatsApp number.
+Nothing is sent until the visitor continues and sends from WhatsApp.
+The full Contact page retains multiple service selection and appointment fields.
+Check mobile at 360, 390 and 430px with the keyboard open before final launch.

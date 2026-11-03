@@ -1,0 +1,886 @@
+/* Floating rose glass navigation, bespoke inner pages and cinematic pacing. */
+.nav-shell {
+  top: 18px;
+  left: 3%;
+  right: 3%;
+  max-width: 1600px;
+  margin: auto;
+  height: 78px;
+  border: 1px solid #fff9f063;
+  border-radius: 24px;
+  padding: 0 27px;
+  box-shadow: 0 8px 35px #35182312;
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  transform: translateY(calc(-100% - 30px));
+  transition:
+    transform 0.5s,
+    background 0.35s,
+    color 0.35s;
+}
+.nav-shell.is-visible {
+  transform: translateY(0);
+}
+.nav-shell.glass-light {
+  background: #fbf5ede6;
+  color: #412c2e;
+  border-color: #dec8c099;
+}
+.nav-shell.glass-dark {
+  background: #24111994;
+  color: #fff3e7;
+  border-color: #efd4c647;
+  box-shadow: 0 9px 40px #13060925;
+}
+.nav-shell.glass-dark .desktop-nav a {
+  color: #f7e9e1;
+}
+.nav-shell.glass-dark .desktop-nav a:hover,
+.nav-shell.glass-dark .desktop-nav a.active {
+  color: #ffc5d6;
+}
+.nav-shell.glass-dark .desktop-nav a.active:after {
+  background: #efb4c4;
+}
+.nav-shell.glass-dark .button.small {
+  background: #edcbd0;
+  color: #482430;
+  border-color: #edcbd0;
+}
+.nav-shell.glass-dark .icon-button {
+  color: #fff1e4;
+  border-color: #ddc1b560;
+}
+.nav-shell .brand-name {
+  font-size: 22px;
+}
+.nav-shell .button.small {
+  border-radius: 30px;
+}
+.interior-page {
+  padding-top: 120px;
+}
+.cinema-halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    #a9584324 0%,
+    #5c182015 28%,
+    transparent 63%
+  );
+}
+.opening-mark {
+  background: none;
+}
+.cinematic-brand {
+  gap: 12px;
+}
+.cinematic-brand .brand-name {
+  font-size: clamp(36px, 4vw, 62px);
+  letter-spacing: 0.14em;
+}
+.lotus-drawing {
+  width: 190px;
+  height: 190px;
+  filter: drop-shadow(0 0 8px #ff9ebf90) drop-shadow(0 0 36px #e86b9455);
+}
+.opening-caption {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #d9bca8;
+}
+.opening-line {
+  height: 40px;
+  margin: 28px 0 22px;
+}
+.cinema-topline {
+  font-size: 8px;
+  letter-spacing: 0.28em;
+  color: #c5a993;
+}
+.beauty-words {
+  inset: 0;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(36px, 5vw, 72px);
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  text-shadow: 0 2px 30px #15080a;
+}
+.beauty-words em {
+  font-style: normal;
+  color: #edb6c2;
+}
+.feeling {
+  left: 8%;
+  top: 40%;
+  bottom: auto;
+  width: 37%;
+  transform: none;
+  text-align: left;
+  text-shadow: 0 2px 28px #180b10;
+}
+.feeling small {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  margin-bottom: 16px;
+  color: #e8c6b0;
+}
+.feeling span {
+  font-size: clamp(44px, 5.5vw, 80px);
+  line-height: 1.02;
+}
+.silk-ribbon.silk-one {
+  width: 155%;
+  height: 83%;
+  left: -61%;
+  top: 16%;
+}
+.silk-ribbon.silk-two {
+  width: 155%;
+  height: 75%;
+  right: -64%;
+  top: -12%;
+}
+.ivory-wash {
+  background: radial-gradient(
+    ellipse at 72% 20%,
+    #fadbdcd9,
+    #f4dedbe8 55%,
+    #d79ba9e8
+  );
+}
+.settling-note {
+  font-size: clamp(37px, 5vw, 70px);
+  color: #642b3e;
+  line-height: 1.08;
+}
+.settling-note em {
+  font-family: var(--handwriting);
+  font-size: 1.15em;
+  font-style: normal;
+}
+.reviews-section {
+  background: #fbf6f0;
+  border-top: 0;
+  padding-block: 80px;
+}
+.about-editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+  align-items: center;
+  padding-top: 50px;
+}
+.about-editorial h1,
+.consultation-page h1 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 5.5vw, 78px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  white-space: pre-line;
+}
+.about-editorial-copy > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.95;
+  color: #78645e;
+  margin: 26px 0;
+  max-width: 470px;
+}
+.about-editorial-copy .editorial-lede {
+  font-family: var(--serif);
+  font-size: 26px !important;
+  line-height: 1.35 !important;
+  color: #784453 !important;
+}
+.about-editorial-copy > .text-link {
+  margin-top: 8px;
+}
+.about-editorial-photo {
+  position: relative;
+  aspect-ratio: 4/5;
+  margin: 0 0 30px;
+}
+.about-editorial-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 46% 46% 4px 4px;
+}
+.photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -28px;
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  text-align: center;
+  color: #8b736a;
+}
+.about-flourish {
+  position: absolute;
+  bottom: 18px;
+  right: -18px;
+  background: #f3dedc;
+  color: #74354c;
+  padding: 27px 30px;
+  font-family: var(--handwriting);
+  font-size: 35px;
+  border-radius: 50%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transform: rotate(-8deg);
+}
+.care-philosophy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+  border-top: 1px solid #e4d5cf;
+  border-bottom: 1px solid #e4d5cf;
+  padding-block: 65px;
+}
+.care-philosophy h2,
+.about-visit h2,
+.bridal-planning h2 {
+  font-size: clamp(37px, 3.8vw, 53px);
+  line-height: 1.08;
+}
+.care-philosophy h2 em,
+.about-visit h2 em,
+.bridal-care h2 em,
+.bridal-planning h2 em,
+.consultation-page h1 em {
+  color: #98576c;
+}
+.care-philosophy p,
+.visit-copy > p {
+  font-size: 14px;
+  color: #78645e;
+  line-height: 1.85;
+}
+.philosophy-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 22px;
+  margin: 25px 0 32px;
+}
+.philosophy-values span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: #79525a;
+}
+.about-visit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.visit-copy > p {
+  margin: 25px 0;
+  max-width: 440px;
+}
+.visit-copy dl {
+  display: grid;
+  gap: 22px;
+  margin: 28px 0;
+}
+.visit-copy dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #80515f;
+  margin-bottom: 8px;
+}
+.visit-copy dd {
+  margin: 0 0 0 27px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #705b54;
+  white-space: pre-line;
+}
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+.visit-actions .button {
+  font-size: 12px;
+}
+.about-visit .map-window {
+  height: 315px;
+}
+.bridal-page {
+  margin-top: -120px;
+}
+.bridal-editorial-hero {
+  position: relative;
+  min-height: 90svh;
+  background: #1a1011;
+  color: #fff1e3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 150px 8% 85px;
+}
+.bridal-editorial-hero > img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 62%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 27%;
+}
+.bridal-editorial-hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #1a1011 4%,
+    #1a1011fa 30%,
+    #1a101170 55%,
+    #1a101110 85%
+  );
+}
+.bridal-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 510px;
+  width: 48%;
+}
+.bridal-hero-copy .eyebrow {
+  color: #deb69d;
+}
+.bridal-hero-copy h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 5.8vw, 82px);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  white-space: pre-line;
+}
+.bridal-hero-copy > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #ddc8c0;
+  margin: 26px 0 32px;
+  max-width: 380px;
+}
+.bridal-handwriting {
+  display: block;
+  font-family: var(--handwriting);
+  color: #e9b9c1;
+  font-size: 34px;
+  margin-top: 32px;
+}
+.bridal-photo-note {
+  position: absolute;
+  z-index: 1;
+  bottom: 30px;
+  right: 6%;
+  font-size: 8px;
+  letter-spacing: 0.17em;
+  color: #f6e4d2;
+}
+.bridal-care .section-heading > p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #88746b;
+}
+.bridal-care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-top: 45px;
+}
+.bridal-care-grid article {
+  position: relative;
+  padding: 29px 0 5px;
+  border-top: 1px solid #cba5a9;
+}
+.care-number {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  color: #ad8d80;
+  font-family: var(--serif);
+  font-size: 27px;
+}
+.bridal-care-grid article > svg {
+  color: #9b5f71;
+  margin-bottom: 25px;
+}
+.bridal-care-grid h3 {
+  font-size: 28px;
+  line-height: 1.1;
+  margin-bottom: 17px;
+}
+.bridal-care-grid p {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #836b62;
+  min-height: 120px;
+}
+.bridal-care-grid .text-link {
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+.bridal-planning {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+  background: #f2e7e1;
+  max-width: none;
+  padding-inline: max(7%, calc((100% - 1260px) / 2));
+}
+.bridal-planning > div > p {
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 26px;
+  color: #79645d;
+  max-width: 390px;
+}
+.bridal-planning ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bridal-planning li {
+  display: flex;
+  gap: 25px;
+  padding: 25px 0;
+  border-bottom: 1px solid #d9c5bd;
+}
+.bridal-planning li:first-child {
+  padding-top: 0;
+}
+.bridal-planning li > span {
+  color: #a5707d;
+  font-size: 13px;
+  padding-top: 7px;
+}
+.bridal-planning h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.bridal-planning li p {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #79645d;
+}
+.bridal-consult-invite {
+  text-align: center;
+  padding: 85px 7%;
+  background: #fcf7f1;
+}
+.bridal-consult-invite .eyebrow {
+  justify-content: center;
+}
+.bridal-consult-invite h2 {
+  font-size: clamp(40px, 4.5vw, 60px);
+  line-height: 1.05;
+  margin-bottom: 30px;
+}
+.bridal-consult-invite p {
+  font-size: 12px;
+  color: #8c7168;
+  margin-top: 20px;
+}
+.consultation-page > header {
+  max-width: 800px;
+  margin: 20px auto 55px;
+  text-align: center;
+}
+.consultation-page > header .eyebrow {
+  justify-content: center;
+}
+.consultation-page > header > p:not(.eyebrow) {
+  max-width: 590px;
+  margin: 25px auto 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #7d665f;
+}
+.enquiry-switch {
+  border-radius: 16px;
+}
+.enquiry-switch button {
+  font-size: 11px;
+  line-height: 1.35;
+  border-radius: 12px;
+  padding: 10px;
+}
+@media (min-width: 1600px) {
+  .nav-shell {
+    padding-inline: 35px;
+  }
+}
+@media (max-width: 1100px) {
+  .nav-shell {
+    left: 2%;
+    right: 2%;
+    padding-inline: 20px;
+    gap: 16px;
+  }
+  .nav-shell .brand-name {
+    font-size: 19px;
+  }
+  .desktop-nav {
+    gap: 19px;
+  }
+  .nav-shell .button.small {
+    padding-inline: 17px;
+  }
+  .bridal-care-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+  .bridal-care-grid p {
+    min-height: 0;
+  }
+}
+@media (max-width: 800px) {
+  .about-editorial,
+  .care-philosophy,
+  .about-visit {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .about-editorial {
+    padding-top: 30px;
+  }
+  .about-editorial-photo {
+    max-width: 500px;
+    width: 100%;
+    justify-self: center;
+  }
+  .about-editorial-copy > p:not(.eyebrow) {
+    max-width: none;
+  }
+  .care-philosophy {
+    padding-block: 45px;
+  }
+  .about-visit {
+    padding-top: 50px;
+  }
+  .bridal-editorial-hero {
+    min-height: 820px;
+    padding: 450px 7% 70px;
+    align-items: flex-end;
+  }
+  .bridal-editorial-hero > img {
+    width: 100%;
+    height: 77%;
+    object-position: center 28%;
+  }
+  .bridal-editorial-hero:after {
+    background: linear-gradient(
+      0deg,
+      #1a1011 7%,
+      #1a1011e0 30%,
+      #1a101170 52%,
+      #1a101115 80%
+    );
+  }
+  .bridal-hero-copy {
+    width: 100%;
+    max-width: 520px;
+  }
+  .bridal-hero-copy h1 {
+    font-size: 60px;
+  }
+  .bridal-handwriting {
+    margin-top: 24px;
+  }
+  .bridal-photo-note {
+    display: none;
+  }
+  .bridal-planning {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .bridal-care .section-heading {
+    align-items: flex-start;
+  }
+  .bridal-care .section-heading > p {
+    margin-top: 20px;
+  }
+  .feeling {
+    left: 8%;
+    top: auto;
+    bottom: 15%;
+    width: 84%;
+    text-align: center;
+  }
+  .feeling span {
+    font-size: 51px;
+  }
+  .beauty-words {
+    font-size: 42px;
+  }
+  .silk-ribbon.silk-one {
+    width: 230%;
+    left: -110%;
+    top: 20%;
+  }
+  .silk-ribbon.silk-two {
+    width: 230%;
+    right: -110%;
+    top: -4%;
+  }
+  .cinematic-brand .brand-name {
+    font-size: 39px;
+  }
+  .lotus-drawing {
+    width: 168px;
+    height: 168px;
+  }
+}
+@media (max-width: 600px) {
+  .nav-shell {
+    height: 68px;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    border-radius: 20px;
+    padding: 0 14px;
+    gap: 9px;
+  }
+  .nav-shell .brand-name {
+    font-size: 16px;
+    letter-spacing: 0.035em;
+  }
+  .nav-shell .brand img {
+    width: 28px;
+    height: 33px;
+  }
+  .nav-shell .brand-sub {
+    font-size: 5px;
+  }
+  .nav-shell .brand-ladies {
+    font-size: 5px;
+  }
+  .nav-shell .button.small {
+    padding: 10px 12px;
+    font-size: 10px;
+    min-height: 38px;
+  }
+  .nav-shell .icon-button {
+    width: 32px;
+    min-width: 32px;
+    height: 44px;
+  }
+  .interior-page {
+    padding-top: 104px;
+  }
+  .bridal-page {
+    margin-top: -104px;
+  }
+  .about-editorial h1,
+  .consultation-page h1 {
+    font-size: 46px;
+  }
+  .about-editorial-photo {
+    width: 94%;
+  }
+  .about-flourish {
+    right: -10px;
+    font-size: 31px;
+    padding: 22px;
+  }
+  .about-editorial-copy .editorial-lede {
+    font-size: 24px !important;
+  }
+  .about-visit h2,
+  .care-philosophy h2,
+  .bridal-planning h2 {
+    font-size: 37px;
+  }
+  .about-visit .map-window {
+    height: 310px;
+  }
+  .bridal-editorial-hero {
+    padding-top: 390px;
+    min-height: 850px;
+  }
+  .bridal-hero-copy h1 {
+    font-size: 54px;
+  }
+  .bridal-hero-copy > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .bridal-handwriting {
+    font-size: 29px;
+  }
+  .bridal-care-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .bridal-care-grid article {
+    padding-right: 25px;
+  }
+  .bridal-care-grid h3 {
+    font-size: 30px;
+  }
+  .bridal-care-grid p {
+    max-width: 420px;
+  }
+  .bridal-care-grid .text-link {
+    font-size: 12px;
+    margin-top: 15px;
+  }
+  .enquiry-switch button {
+    font-size: 10px;
+    padding: 10px 7px;
+    min-height: 46px;
+  }
+  .reviews-section {
+    padding-block: 55px;
+  }
+  .cinematic-brand .brand-name {
+    font-size: 31px;
+    letter-spacing: 0.11em;
+  }
+  .cinematic-brand .brand-sub {
+    font-size: 9px;
+  }
+  .lotus-drawing {
+    width: 160px;
+    height: 160px;
+  }
+  .beauty-words {
+    font-size: 34px;
+    letter-spacing: 0.13em;
+    gap: 13px;
+  }
+  .feeling span {
+    font-size: 45px;
+  }
+  .feeling small {
+    font-size: 9px;
+  }
+  .opening-caption {
+    font-size: 8px;
+  }
+  .settling-note {
+    font-size: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beauty-words,
+  .cinema-halo {
+    display: none;
+  }
+}
+
+/* Real client voices: quiet, editorial cards, never synthetic review content. */
+.experience-intro{color:var(--muted);margin:16px auto 40px;font-size:15px}
+.reviews-section .testimonial-grid{gap:24px;max-width:1160px;margin:42px auto;align-items:stretch}
+.reviews-section .testimonial{border:1px solid #b77d8d35;border-radius:90px 12px 12px 12px;background:#fffaf5;padding:38px;text-align:left;display:flex;flex-direction:column;box-shadow:0 18px 50px #562d3606}
+.reviews-section .testimonial:first-child{background:#532c38;color:#fff4e9}
+.reviews-section .quote-mark{font-family:Georgia,serif;font-size:70px;line-height:1;color:#c48a9a}
+.reviews-section .testimonial blockquote{font-family:var(--serif,Georgia,serif);font-size:clamp(21px,2vw,28px);line-height:1.5;margin:12px 0 30px;overflow-wrap:anywhere}
+.reviews-section .testimonial figcaption{margin-top:auto;border-top:1px solid #b77d8d45;padding-top:22px;display:flex;flex-direction:column;gap:10px;color:inherit}
+.reviews-section .testimonial figcaption a{color:inherit;font-size:12px;opacity:.8}
+.agency-credit{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#e9d5c9;text-decoration:none;flex-wrap:wrap}
+.agency-credit img{object-fit:contain;border-radius:50%;background:#fff;width:32px;height:32px}
+.agency-credit strong{font-weight:500;letter-spacing:.03em}
+.agency-credit:hover strong{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){.reviews-section .testimonial{padding:30px;border-radius:64px 10px 10px 10px}.agency-credit{font-size:11px}}
+
+/* Spacious service choices and a concise homepage visit invitation. */
+.service-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.service-card{padding:10px 10px 30px;border-radius:110px 110px 12px 12px}
+.service-card .service-visual{height:260px;border-radius:100px 100px 8px 8px}
+.service-card h3{font-size:22px;min-height:0;margin-top:24px}.service-card p{font-size:14px;line-height:1.7;max-width:28ch;margin-left:auto;margin-right:auto}
+.service-list article h3 a{color:inherit;text-decoration:none}.service-list article h3 a:hover{text-decoration:underline;text-underline-offset:5px}
+.home-location{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;background:#f5eee6}
+.home-location>div>p{max-width:40ch;line-height:1.8;color:#705b5d;margin:22px 0}.home-location address{font-style:normal;line-height:1.8;max-width:32ch}.home-location .text-link{display:flex;margin-top:22px}
+.home-location .premium-map{width:100%;min-width:0}
+.service-picker{border:0;padding:0;margin:0;min-width:0}.service-picker legend{font-weight:500}.service-picker>p{font-size:12px;color:#765e65;margin:8px 0 16px}
+.service-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:300px;overflow:auto;padding:3px}
+.appointment-form .service-options label{display:flex;flex-direction:row;align-items:center;gap:9px;border:1px solid #d9c5cc;border-radius:10px;padding:12px;font-size:13px;cursor:pointer}
+.appointment-form .service-options input{width:17px;height:17px;flex-shrink:0;margin:0;accent-color:#713248}
+.appointment-form .service-options .chosen{background:#f1dce3;border-color:#8b4a60}.service-picker>small{display:block;margin-top:12px}
+.owner-signature{display:flex;flex-direction:column;gap:8px;padding:24px 0;margin-top:24px;border-top:1px solid #c9acac}.owner-signature>span{font-size:9px;letter-spacing:.17em;color:#8a5f6b}.owner-signature strong{font:italic 34px Georgia,serif;color:#743b4f}.owner-signature small,.owner-signature a{font-size:13px;color:#705b5d}
+.shop-slideshow{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5}.shop-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}.shop-slide.is-current{opacity:1}.shop-slide img{width:100%;height:100%;object-fit:cover}
+.shop-slideshow .photo-caption{z-index:2}.slideshow-controls{position:absolute;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 12px;background:#351f2bd9;color:#fff;border:1px solid #ead5cf66;border-radius:40px;white-space:nowrap}.slideshow-controls button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}.slideshow-controls button:hover{background:#ffffff20}.slideshow-controls span{font-size:12px}
+@media(max-width:900px){.service-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.home-location{grid-template-columns:1fr;gap:40px}.service-card .service-visual{height:230px}}
+@media(max-width:540px){.service-cards{gap:20px 12px}.service-card{padding:6px 6px 24px}.service-card .service-visual{height:180px}.service-card h3{font-size:17px;line-height:1.25;padding:0 5px}.service-card p{font-size:12px;padding:0 6px}.service-options{grid-template-columns:1fr}.home-location{padding-top:60px;padding-bottom:60px}}
+@media(prefers-reduced-motion:reduce){.shop-slide{transition:none}}
+.service-list h3 a{padding:0}.service-card:focus-visible{outline-offset:6px}
+.service-list article{position:relative}.service-list h3 a:after{content:"";position:absolute;inset:0}.service-list article>a{position:relative;z-index:1}.service-list article:focus-within{outline:2px solid #8a435c;outline-offset:4px}
+/* Medium cards retain comfortable proportions between the original extremes. */
+.service-cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;margin-inline:auto;gap:22px}
+.service-card .service-visual{height:190px}.service-card{padding:7px 7px 25px}.service-card h3{font-size:19px;margin-top:18px}.service-card p{font-size:12px;line-height:1.6}
+.home-shop{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.home-shop .shop-slideshow{max-height:520px;width:100%;aspect-ratio:5/4;border-radius:130px 130px 12px 12px}.home-shop p{max-width:42ch;line-height:1.9;color:#786268;margin:24px 0 30px}
+.brand>img{object-fit:contain}.custom-intro-logo{width:160px;height:160px;object-fit:contain;filter:drop-shadow(0 0 20px #d784a050)}
+@media(max-width:900px){.service-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.service-card .service-visual{height:165px}.home-shop{gap:35px}}
+@media(max-width:650px){.service-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.service-card .service-visual{height:155px}.service-card h3{font-size:16px}.service-card p{font-size:11px}.home-shop{grid-template-columns:1fr}.home-shop .shop-slideshow{max-height:400px}}
+
+/* Restore the earlier arched service collection and its compact rhythm. */
+.service-cards{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1400px;gap:20px}
+.service-card{padding:7px 7px 30px;border-radius:100px 100px 8px 8px;display:flex;flex-direction:column;min-width:0}
+.service-card .service-visual{height:205px;border-radius:95px 95px 6px 6px;flex-shrink:0}
+.service-card h3{font-family:"DM Sans",sans-serif;font-size:14px;line-height:1.45;font-weight:500;margin:19px 8px 12px;min-height:41px;padding:0}
+.service-card p{font-size:12px;line-height:1.75;margin:0 8px 18px;max-width:none;padding:0}
+.service-card .round-arrow{margin-top:auto}
+.care-philosophy{background:#4d2636;color:#fff6ed;border-color:#663a4b;padding-block:80px}
+.care-philosophy h2{color:#fff6ed}.care-philosophy h2 em{color:#edbdcb}
+.care-philosophy p,.care-philosophy .philosophy-values span{color:#efdae0}
+.care-philosophy .eyebrow,.care-philosophy .text-link{color:#f2c3d1}
+.care-philosophy .eyebrow span{background:#f2c3d1}
+.care-philosophy .text-link{border-color:#d2a4b4}
+.premium-footer .footer-attribution{display:flex;justify-content:center;align-items:center}
+.premium-footer .agency-credit{display:inline-flex;color:#f4dfd7;font-size:12px;line-height:1.6;opacity:1}
+.premium-footer .agency-credit strong{font-weight:600;color:#f7c7d6}
+.premium-footer .footer-bottom{flex-wrap:wrap;row-gap:24px}
+@media(max-width:1200px){.service-cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:920px;gap:26px}.service-card .service-visual{height:215px}.service-card h3{font-size:16px;min-height:0}.service-card p{font-size:13px}}
+@media(max-width:650px){.service-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.service-card .service-visual{height:180px}.service-card h3{font-size:13px;min-height:38px;margin:16px 6px 9px}.service-card p{font-size:11px;margin:0 6px 12px}.care-philosophy{padding-block:55px}.premium-footer .footer-attribution{width:100%}}
+@media(max-width:380px){.service-card .service-visual{height:160px}}
+
+/* Final page rhythm: compact ivory gallery, muted rose shop, clear About hierarchy. */
+.service-cards{gap:18px;align-items:stretch}.service-card{background:#fffaf6;box-shadow:0 5px 20px #51283304}.service-card h3{font-size:13px;line-height:1.45;min-height:38px}.service-card p{font-size:11px;min-height:58px}.service-card .service-visual{height:195px}.service-card:hover{box-shadow:0 12px 24px #5128330a}
+.gallery-home{padding-block:65px;background:#fbf7f1}.gallery-home .section-heading{margin-bottom:24px}.gallery-home .gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:15px}.gallery-home .gallery-tile{height:220px;grid-row:auto;grid-column:auto}.gallery-home .gallery-empty{padding:35px 20px;min-height:0}.gallery-home .filters{margin-bottom:24px}
+.home-shop{background:#ead7d9;padding-block:60px;gap:7%;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.home-shop .shop-slideshow{height:360px;max-height:360px;aspect-ratio:auto;border-radius:100px 100px 10px 10px}.home-shop h2{font-size:clamp(34px,3.5vw,48px);line-height:1.1}.home-shop p{font-size:14px;line-height:1.8;margin:20px 0 25px;color:#61464e}
+.about-page .about-editorial{padding-block:65px;gap:7%;align-items:center;min-height:0}.about-page .about-editorial-photo{height:470px;max-height:470px;aspect-ratio:auto;border-radius:120px 120px 10px 10px}.about-page .about-editorial h1{font-size:clamp(40px,4.6vw,64px);line-height:1.05;margin-bottom:25px}.about-page .about-editorial-copy>p{max-width:47ch;font-size:15px;line-height:1.85}.about-page .owner-signature{margin-top:22px;padding:18px 0;gap:6px}.about-page .owner-signature strong{font-size:28px}.about-page .care-philosophy{padding-block:60px;gap:7%}.about-page .care-philosophy h2{font-size:clamp(32px,3.5vw,46px)}.about-page .philosophy-values{gap:12px 20px;margin:20px 0}.about-page .about-visit{background:#f3e6e3;padding-block:65px;gap:7%}.about-page .about-visit h2{font-size:clamp(32px,3.5vw,46px)}.about-page .about-visit dl{display:grid;gap:15px;margin-block:22px}.about-page .about-visit dl>div{margin:0;padding:0}.about-page .about-visit dd{margin:8px 0 0;font-size:13px;line-height:1.6}.about-page .about-visit .shop-slideshow{height:400px;max-height:400px}.about-page .reviews-section{padding-block:65px}
+.premium-footer .footer-bottom{display:grid;grid-template-columns:1fr auto auto;gap:22px;align-items:center}.premium-footer .footer-attribution{justify-self:end;margin:0}.premium-footer .footer-legal{justify-content:flex-end}.premium-footer .agency-credit{gap:7px;flex-wrap:nowrap;font-size:11px}.premium-footer .agency-credit img{width:25px;height:25px}
+@media(max-width:1200px){.service-card h3{font-size:16px;min-height:0}.service-card p{font-size:12px;min-height:42px}.service-card .service-visual{height:210px}.premium-footer .footer-bottom{grid-template-columns:1fr auto}.premium-footer .footer-attribution{grid-column:1/-1;justify-self:end}}
+@media(max-width:800px){.gallery-home .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.gallery-home .gallery-tile{height:200px}.home-shop{grid-template-columns:1fr;gap:30px}.home-shop .shop-slideshow{height:320px}.about-page .about-editorial-photo{height:380px}.about-page .about-editorial,.about-page .about-visit{padding-block:45px}.about-page .about-visit .shop-slideshow{height:340px}}
+@media(max-width:650px){.service-card .service-visual{height:175px}.service-card h3{font-size:13px;min-height:38px}.service-card p{font-size:11px;min-height:58px}.gallery-home{padding-block:45px}.gallery-home .gallery-grid{gap:10px;grid-auto-rows:175px}.gallery-home .gallery-tile{height:175px}.home-shop{padding-block:45px}.premium-footer .footer-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:18px}.premium-footer .footer-attribution{align-self:flex-end;justify-content:flex-end;width:auto}.premium-footer .footer-legal{justify-content:flex-start}.about-page .care-philosophy{padding-block:45px}}
+
+/* A modest reduction, preserving the established arched service collection. */
+.service-cards{max-width:1260px;gap:16px}.service-card{padding:6px 6px 25px}.service-card .service-visual{height:180px}.service-card h3{margin:16px 7px 10px}.service-card p{margin-bottom:12px;min-height:54px}
+.hero-enquiry-modal{width:min(650px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:1px solid #d5b4bf;border-radius:24px;background:#fffaf6;padding:32px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 100px #240e2055}
+.hero-enquiry-modal::backdrop{background:#21101999;backdrop-filter:blur(5px)}
+.hero-enquiry-modal .modal-close{position:sticky;top:0;float:right;z-index:3;background:#f3e2e7;border:1px solid #cfadb9;min-width:44px;min-height:44px}
+.hero-enquiry-heading{padding-right:20px}.hero-enquiry-heading h2{font-size:40px;line-height:1.1;margin:12px 0}.hero-enquiry-heading>p{font-size:13px;color:#70565f;line-height:1.6;margin:12px 0 20px}
+.hero-enquiry-modal .appointment-panel{display:block;margin:0;border:0;box-shadow:none;background:transparent;border-radius:0;overflow:visible}
+.hero-enquiry-modal .appointment-intro{display:none}.hero-enquiry-modal .appointment-form{padding:0;background:transparent}.hero-enquiry-modal .appointment-fields{gap:16px}.hero-enquiry-modal .enquiry-switch{margin-bottom:22px}.hero-enquiry-modal .service-options{max-height:135px}.hero-enquiry-modal .service-options label{padding:10px;font-size:12px}.hero-enquiry-modal .form-note{font-size:11px}.popup-later{display:block;margin:20px auto 0;background:none;border:0;border-bottom:1px solid #b78a99;padding:6px 0;color:#704256;font-size:12px;cursor:pointer;min-height:44px}
+@media(max-width:1200px){.service-cards{max-width:870px;gap:22px}.service-card .service-visual{height:195px}}
+@media(max-width:650px){.service-cards{gap:23px 12px}.service-card .service-visual{height:160px}.service-card h3{font-size:13px;min-height:38px}.service-card p{font-size:11px;min-height:54px}.hero-enquiry-modal{padding:18px;width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:18px}.hero-enquiry-heading h2{font-size:32px}.hero-enquiry-heading .eyebrow{font-size:9px}.hero-enquiry-modal .appointment-fields{grid-template-columns:1fr}.hero-enquiry-modal .enquiry-switch{gap:4px;flex-wrap:wrap}.hero-enquiry-modal .enquiry-switch button{font-size:11px;padding:9px 7px}.hero-enquiry-modal input,.hero-enquiry-modal textarea{font-size:16px}.hero-enquiry-modal .service-options{grid-template-columns:1fr;max-height:130px}}
+@media(prefers-reduced-motion:reduce){.hero-enquiry-modal{scroll-behavior:auto}}
+.hero-enquiry-modal{margin:auto;inset:0}.hero-enquiry-modal .service-options input[type=checkbox]{min-height:17px;max-height:17px;padding:0;border-radius:3px;width:17px;height:17px}.hero-enquiry-modal .service-options label{min-height:44px}
+/* Compact homepage cards: constrain width as well as image height. */
+.services-section .service-cards{max-width:1160px;gap:16px;margin-inline:auto}.services-section .service-card{padding:6px 6px 22px}.services-section .service-card .service-visual{height:155px}.services-section .service-card h3{margin:13px 6px 8px;min-height:36px;font-size:12px}.services-section .service-card p{min-height:48px;margin:0 6px 10px;font-size:10.5px;line-height:1.6}
+.hero-enquiry-modal{width:min(540px,calc(100% - 24px));padding:26px}.hero-enquiry-modal .appointment-fields{gap:14px}.hero-enquiry-modal .hero-enquiry-heading h2{font-size:35px}.hero-enquiry-modal textarea{min-height:85px}.hero-enquiry-modal .popup-later{margin-top:12px}
+@media(max-width:1200px){.services-section .service-cards{max-width:760px;gap:22px}.services-section .service-card .service-visual{height:170px}.services-section .service-card h3{font-size:14px}.services-section .service-card p{font-size:12px}}
+@media(max-width:650px){.services-section .service-cards{max-width:440px;gap:22px 12px}.services-section .service-card .service-visual{height:145px}.services-section .service-card h3{font-size:13px}.services-section .service-card p{font-size:11px}.hero-enquiry-modal{padding:18px}.hero-enquiry-modal .hero-enquiry-heading h2{font-size:30px}}
