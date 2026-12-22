@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import type { Session } from "@supabase/supabase-js";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -12,14 +11,20 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
-import { supabase } from "../lib/supabase";
+import { api } from "../lib/api";
 import {
   defaults,
   categories,
   galleryCategories,
   normalizeSettings,
 } from "../lib/defaults";
-import type { Service, GalleryItem, Settings, Reviews } from "../lib/types";
+import type {
+  Service,
+  GalleryItem,
+  Settings,
+  Reviews,
+  StoredContent,
+} from "../lib/types";
 import { cleanText, safeUrl, safeMapEmbed } from "../lib/helpers";
 import { removeUpload, storagePattern, uploadImage } from "../lib/uploads";
 import { useContent } from "../lib/content";
@@ -150,50 +155,15 @@ function ImageField({
   );
 }
 export default function Admin() {
-  const [session, setSession] = useState<Session | null>(null),
-    [authorized, setAuthorized] = useState(false),
+  const [username, setUsername] = useState<string | null>(null),
     [checking, setChecking] = useState(true),
     [error, setError] = useState("");
   useEffect(() => {
     document.title = "Admin | Pink Passion";
-    if (!supabase) {
-      setChecking(false);
-      return;
-    }
-    let alive = true;
-    let accessCheck = 0;
-    async function check(s: Session | null) {
-      if (!alive) return;
-      const currentCheck = ++accessCheck;
-      setError("");
-      setSession(s);
-      setAuthorized(false);
-      setChecking(true);
-      if (s) {
-        const { data, error } = await supabase!.rpc("is_admin");
-        if (alive && currentCheck === accessCheck) {
-          setAuthorized(data === true && !error);
-          if (error)
-            setError(
-              "Could not verify admin access. Please try signing in again.",
-            );
-        }
-      }
-      if (alive && currentCheck === accessCheck) setChecking(false);
-    }
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (error && alive) {
-        setError(message(error));
-        setChecking(false);
-      } else void check(data.session);
-    });
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => {
-      setTimeout(() => void check(s), 0);
-    });
-    return () => {
-      alive = false;
-      data.subscription.unsubscribe();
-    };
+    api<{ username: string | null }>("session")
+      .then((session) => setUsername(session.username))
+      .catch((e) => setError(message(e)))
+      .finally(() => setChecking(false));
   }, []);
   if (checking)
     return (
@@ -201,49 +171,20 @@ export default function Admin() {
         Checking secure access…
       </div>
     );
-  if (!supabase)
-    return (
-      <div className="admin-login">
-        <Brand />
-        <h1>Connect your dashboard</h1>
-        <p>
-          Add your Supabase project URL and public key to the deployment
-          environment, then run the included database migration. See README.md
-          for the exact setup.
-        </p>
-        <Link className="button outline" to="/">
-          Return to website
-        </Link>
-      </div>
-    );
-  if (!session) return <Login error={error} setError={setError} />;
-  if (!authorized)
-    return (
-      <div className="admin-login">
-        <h1>Admin access required</h1>
-        <p>This account does not have permission to manage Pink Passion.</p>
-        {error && <p role="alert">{error}</p>}
-        <button
-          className="button"
-          onClick={async () => {
-            const { error } = await supabase!.auth.signOut();
-            if (error) setError(message(error));
-          }}
-        >
-          Sign out
-        </button>
-      </div>
-    );
-  return <Dashboard email={session.user.email || "Administrator"} />;
+  if (!username)
+    return <Login error={error} setError={setError} onLogin={setUsername} />;
+  return <Dashboard username={username} onLogout={() => setUsername(null)} />;
 }
 function Login({
   error,
   setError,
+  onLogin,
 }: {
   error: string;
   setError: (v: string) => void;
+  onLogin: (username: string) => void;
 }) {
-  const [email, setEmail] = useState(""),
+  const [username, setUsername] = useState(""),
     [password, setPassword] = useState(""),
     [busy, setBusy] = useState(false);
   async function submit(e: FormEvent) {
@@ -251,14 +192,13 @@ function Login({
     setBusy(true);
     setError("");
     try {
-      const { error } = await supabase!.auth.signInWithPassword({
-        email: email.trim(),
+      const session = await api<{ username: string }>("login", "POST", {
+        username: username.trim(),
         password,
       });
-      if (error) throw error;
+      onLogin(session.username);
     } catch (e) {
       setError(message(e));
-    } finally {
       setBusy(false);
     }
   }
@@ -276,13 +216,15 @@ function Login({
       <p>Sign in to manage your website.</p>
       <form onSubmit={submit}>
         <label className="admin-field">
-          <span>Email address</span>
+          <span>Username</span>
           <input
-            type="email"
+            type="text"
+            autoCapitalize="none"
+            spellCheck={false}
             autoComplete="username"
             required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
           />
         </label>
         <label className="admin-field">
@@ -310,7 +252,13 @@ function Login({
     </main>
   );
 }
-function Dashboard({ email }: { email: string }) {
+function Dashboard({
+  username,
+  onLogout,
+}: {
+  username: string;
+  onLogout: () => void;
+}) {
   const [tab, setTab] = useState<Tab>("Business"),
     [settings, setSettings] = useState<Settings>(defaults.settings),
     [reviews, setReviews] = useState<Reviews>(defaults.reviews),
@@ -325,6 +273,7 @@ function Dashboard({ email }: { email: string }) {
   const [editing, setEditing] = useState<Service | GalleryItem | null>(null),
     [confirm, setConfirm] = useState<Service | GalleryItem | null>(null);
   const { reload } = useContent();
+  const table = tab === "Services" ? "services" : "gallery";
   useEffect(() => {
     void load();
   }, []);
@@ -342,17 +291,11 @@ function Dashboard({ email }: { email: string }) {
     setLoading(true);
     setError("");
     try {
-      const [a, b, c, d] = await Promise.all([
-        supabase!.from("site_settings").select("*").eq("id", 1).maybeSingle(),
-        supabase!.from("services").select("*").order("sort_order"),
-        supabase!.from("gallery").select("*").order("sort_order"),
-        supabase!.from("reviews_summary").select("*").eq("id", 1).maybeSingle(),
-      ]);
-      for (const r of [a, b, c, d]) if (r.error) throw r.error;
-      setSettings(normalizeSettings(a.data?.content));
-      setServices(b.data ?? []);
-      setGallery(c.data ?? []);
-      setReviews(d.data ?? defaults.reviews);
+      const content = await api<StoredContent>("admin/content");
+      setSettings(normalizeSettings(content.settings ?? undefined));
+      setServices(content.services);
+      setGallery(content.gallery);
+      setReviews(content.reviews ?? defaults.reviews);
     } catch (e) {
       setError(message(e));
     } finally {
@@ -418,10 +361,7 @@ function Dashboard({ email }: { email: string }) {
           throw Error(
             "Confirm these testimonials are authentic and approved for publication.",
           );
-        const { error } = await supabase!
-          .from("reviews_summary")
-          .upsert({ id: 1, ...reviews, testimonials, published: true });
-        if (error) throw error;
+        await api("admin/reviews", "PUT", { ...reviews, testimonials });
       } else {
         const clean = structuredClone(settings);
         for (const section of Object.keys(clean) as (keyof Settings)[]) {
@@ -462,10 +402,7 @@ function Dashboard({ email }: { email: string }) {
         ])
           if (image && !safeUrl(image, true) && !storagePattern.test(image))
             throw Error("Please upload a valid image.");
-        const { error } = await supabase!
-          .from("site_settings")
-          .upsert({ id: 1, content: clean, published: true });
-        if (error) throw error;
+        await api("admin/settings", "PUT", clean);
         setSettings(clean);
       }
       setDirty(false);
@@ -496,10 +433,7 @@ function Dashboard({ email }: { email: string }) {
         item.description = cleanText(item.description);
         item.price = cleanText(item.price);
       }
-      const { error } = await supabase!
-        .from(tab === "Services" ? "services" : "gallery")
-        .upsert(item);
-      if (error) throw error;
+      await api(`admin/items/${table}`, "PUT", item);
       setEditing(null);
       setNotice("Saved successfully.");
       await load();
@@ -515,17 +449,11 @@ function Dashboard({ email }: { email: string }) {
     setBusy(true);
     setError("");
     try {
-      const { error } = await supabase!
-        .from(tab === "Services" ? "services" : "gallery")
-        .delete()
-        .eq("id", confirm.id);
-      if (error) throw error;
+      await api(`admin/items/${table}/${confirm.id}`, "DELETE");
       try {
         await removeUpload(confirm.image);
       } catch {
-        setNotice(
-          "Content deleted. Its unused image can be removed in Supabase Storage.",
-        );
+        setNotice("Content deleted, but its unused image could not be removed.");
       }
       setConfirm(null);
       await load();
@@ -547,11 +475,9 @@ function Dashboard({ email }: { email: string }) {
     setBusy(true);
     setError("");
     try {
-      const { error } = await supabase!.rpc("reorder_content", {
-        table_name: tab === "Services" ? "services" : "gallery",
-        ordered_ids: ordered.map((i) => i.id),
+      await api(`admin/reorder/${table}`, "POST", {
+        ids: ordered.map((i) => i.id),
       });
-      if (error) throw error;
       await load();
       await reload();
     } catch (e) {
@@ -574,8 +500,12 @@ function Dashboard({ email }: { email: string }) {
   async function logout() {
     if (dirty && !window.confirm("Discard unpublished changes and sign out?"))
       return;
-    const { error } = await supabase!.auth.signOut();
-    if (error) setError(message(error));
+    try {
+      await api("logout", "POST");
+      onLogout();
+    } catch (e) {
+      setError(message(e));
+    }
   }
   const section =
     tab === "Business"
@@ -638,7 +568,7 @@ function Dashboard({ email }: { email: string }) {
           <LogOut size={16} />
           Sign out
         </button>
-        <small>{email}</small>
+        <small>{username}</small>
       </aside>
       <main className="admin-main">
         <header>

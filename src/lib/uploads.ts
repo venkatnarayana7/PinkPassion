@@ -1,27 +1,19 @@
-import { supabase } from "./supabase";
+import { api } from "./api";
 export const storagePattern =
   /^storage:(gallery|site-assets)\/([a-zA-Z0-9/_-]+\.webp)$/;
 export async function imageUrl(value: string) {
   const match = value.match(storagePattern);
-  if (!match || !supabase) return value;
-  const { data, error } = await supabase.storage
-    .from(match[1])
-    .createSignedUrl(match[2], 3600);
-  if (error) throw error;
-  return data.signedUrl;
+  return match ? `/api/media/${match[1]}/${match[2]}` : value;
 }
 export async function removeUpload(value: string) {
-  const m = value.match(storagePattern);
-  if (!m || !supabase) return;
-  const { error } = await supabase.storage.from(m[1]).remove([m[2]]);
-  if (error) throw error;
+  const match = value.match(storagePattern);
+  if (match) await api(`admin/media/${match[1]}/${match[2]}`, "DELETE");
 }
 export async function uploadImage(
   file: File,
   bucket: "gallery" | "site-assets",
   progress: (n: number) => void,
 ) {
-  if (!supabase) throw Error("Connect Supabase before uploading.");
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
     throw Error("Choose a JPEG, PNG or WebP image.");
   if (file.size > 12 * 1024 * 1024)
@@ -62,34 +54,20 @@ export async function uploadImage(
     ),
   );
   progress(15);
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-  if (!session) throw Error("Your session expired. Sign in again.");
-  const path = `${session.user.id}/${crypto.randomUUID()}.webp`;
-  await new Promise<void>((resolve, reject) => {
+  const path = await new Promise<string>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open(
-      "POST",
-      `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/${bucket}/${path}`,
-    );
-    xhr.setRequestHeader("Authorization", `Bearer ${session.access_token}`);
-    xhr.setRequestHeader("apikey", import.meta.env.VITE_SUPABASE_ANON_KEY);
+    xhr.open("POST", `/api/admin/media/${bucket}`);
+    xhr.responseType = "json";
     xhr.setRequestHeader("Content-Type", "image/webp");
-    xhr.setRequestHeader("Cache-Control", "max-age=3600");
     xhr.timeout = 120000;
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable)
         progress(Math.round(15 + (e.loaded / e.total) * 80));
     };
     xhr.onload = () =>
-      xhr.status >= 200 && xhr.status < 300
-        ? resolve()
-        : reject(
-            Error(
-              "Upload failed. Confirm your admin access and storage policies.",
-            ),
-          );
+      xhr.status === 200 && xhr.response?.path
+        ? resolve(xhr.response.path)
+        : reject(Error(xhr.response?.error || "Upload failed. Please try again."));
     xhr.onerror = () =>
       reject(Error("Upload interrupted. Check your connection and try again."));
     xhr.ontimeout = () =>
@@ -97,5 +75,5 @@ export async function uploadImage(
     xhr.send(blob);
   });
   progress(100);
-  return `storage:${bucket}/${path}`;
+  return path;
 }

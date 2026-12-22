@@ -32,7 +32,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
         ],
         [
           "Cookies, storage and administration",
-          "This website does not add advertising trackers or visitor analytics. Fonts and the beauty film are served with the site. Authorised administrator sign-in uses Supabase and stores an authentication session in the administrator’s browser. Public service information, images and approved customer feedback may be delivered from Supabase. External services may use their own storage when you choose to open them.",
+          "This website does not add advertising trackers or visitor analytics. Fonts and the beauty film are served with the site. Authorised administrator sign-in stores a session cookie in the administrator’s browser only. Public service information, images and approved customer feedback are delivered from Cloudflare, which hosts this website. External services may use their own storage when you choose to open them.",
         ],
         [
           "Customer photographs and feedback",

@@ -18,10 +18,6 @@ export default defineConfig({
     command: "npx vite --host 127.0.0.1 --port 5174",
     url: "http://127.0.0.1:5174",
     reuseExistingServer: false,
-    env: {
-      VITE_SUPABASE_URL: "https://test-project.supabase.co",
-      VITE_SUPABASE_ANON_KEY: "test-public-anon-key",
-    },
   },
   reporter: [["list"], ["html", { open: "never" }]],
 });

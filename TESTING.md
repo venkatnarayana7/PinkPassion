@@ -122,3 +122,8 @@ Matched html/body/root backgrounds to the dark footer and disabled vertical over
 - At bottom, footer ends at document height (within subpixel rounding); no trailing content area.
 - At top after upward scrolling, intro starts at y=0; root and body use dark backgrounds and overscroll is disabled.
 - Native macOS rubber-band behavior was not directly emulated.
+
+## 22 December 2026 — Cloudflare backend
+- Supabase was replaced by Cloudflare Pages Functions, D1 and KV. Supabase notes above are history.
+- 30 checks passed against the real API with local D1/KV: login, logout, refused access without a login, cross-site blocking, editing, reordering, photo upload/serving/deletion.
+- Mocked browser suite: admin tests pass. Three older tests still fail: two are blocked by the enquiry popup and one expects an earlier About layout.

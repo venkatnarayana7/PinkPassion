@@ -72,3 +72,8 @@ export type Content = {
   gallery: GalleryItem[];
   reviews: Reviews;
 };
+// What the API returns; settings and reviews are null until first saved.
+export type StoredContent = Omit<Content, "settings" | "reviews"> & {
+  settings: Partial<Settings> | null;
+  reviews: Reviews | null;
+};

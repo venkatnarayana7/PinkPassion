@@ -1,0 +1,12 @@
+name = "pinkpassion"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-03"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pinkpassion"
+database_id = "9a9496a7-90c8-41b9-b7ba-5f6b82b30ee0"
+
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "a93495db58374476b88960002c656389"

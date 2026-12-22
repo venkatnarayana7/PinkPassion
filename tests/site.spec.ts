@@ -4,7 +4,7 @@ import fs from "node:fs";
 const source = JSON.parse(
   fs.readFileSync("scripts/default-content.json", "utf8"),
 );
-async function backend(page: Page, admin = true) {
+async function backend(page: Page) {
   // Keep third-party map delivery outside deterministic app tests.
   await page.route("https://maps.google.com/**", (route) =>
     route.fulfill({
@@ -12,99 +12,68 @@ async function backend(page: Page, admin = true) {
       body: "<!doctype html><html><body>Google Maps iframe boundary</body></html>",
     }),
   );
-  let settings = {
-      id: 1,
-      content: structuredClone(source.settings),
-      published: true,
-    },
+  let settings = structuredClone(source.settings),
+    reviews = structuredClone(source.reviews),
     services = structuredClone(source.services),
-    gallery: any[] = [];
-  let reviews = { id: 1, ...source.reviews, published: true };
-  const user = {
-    id: "11111111-1111-4111-8111-111111111111",
-    aud: "authenticated",
-    role: "authenticated",
-    email: "admin@example.test",
-    app_metadata: { provider: "email" },
-    user_metadata: {},
-    created_at: new Date().toISOString(),
-  };
-  const token = `eyJhbGciOiJIUzI1NiJ9.${Buffer.from(JSON.stringify({ sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url")}.test`;
-  await page.route("https://test-project.supabase.co/**", async (route) => {
+    gallery: any[] = [],
+    signedIn = false;
+  await page.route("**/api/**", async (route) => {
     const req = route.request(),
-      url = new URL(req.url()),
-      method = req.method();
-    const body = req.postDataJSON?.bind(req);
+      method = req.method(),
+      [area, action, name, id] = new URL(req.url()).pathname
+        .replace("/api/", "")
+        .split("/");
     const respond = (data: unknown, status = 200) =>
-      route.fulfill({
-        status,
-        contentType: "application/json",
-        body: JSON.stringify(data),
-        headers: { "access-control-allow-origin": "*" },
+      route.fulfill({ status, json: data });
+    if (area === "session")
+      return respond({ username: signedIn ? "test-owner" : null });
+    if (area === "login") {
+      if (req.postDataJSON().password !== "test-password")
+        return respond({ error: "Incorrect username or password." }, 401);
+      signedIn = true;
+      return respond({ username: "test-owner" });
+    }
+    if (area === "logout") {
+      signedIn = false;
+      return respond({ ok: true });
+    }
+    if (area === "media")
+      return route.fulfill({
+        contentType: "image/webp",
+        body: fs.readFileSync("public/images/hero.webp"),
       });
-    if (method === "OPTIONS") return respond({});
-    if (url.pathname.includes("/auth/v1/token"))
+    if (area === "content")
       return respond({
-        access_token: token,
-        refresh_token: "test-refresh",
-        expires_in: 3600,
-        token_type: "bearer",
-        user,
+        settings,
+        reviews,
+        services: services.filter((x: any) => x.active),
+        gallery: gallery.filter((x: any) => x.active),
       });
-    if (url.pathname.includes("/auth/v1/logout")) return respond({});
-    if (url.pathname.includes("/auth/v1/user")) return respond(user);
-    if (url.pathname.includes("/rpc/is_admin")) return respond(admin);
-    if (url.pathname.includes("/rpc/reorder_content")) {
-      const b = body!();
-      const list = b.table_name === "services" ? services : gallery;
-      for (const [i, id] of b.ordered_ids.entries()) {
-        const item = list.find((x: any) => x.id === id);
-        if (item) item.sort_order = i;
-      }
-      list.sort((a: any, b: any) => a.sort_order - b.sort_order);
-      return respond(null);
+    if (area !== "admin" || !signedIn)
+      return respond({ error: "Your session expired. Sign in again." }, 401);
+    if (action === "content")
+      return respond({ settings, reviews, services, gallery });
+    if (action === "settings") settings = req.postDataJSON();
+    if (action === "reviews") reviews = req.postDataJSON();
+    if (action === "media" && method === "POST")
+      return respond({ path: `storage:${name}/${crypto.randomUUID()}.webp` });
+    let list = name === "services" ? services : gallery;
+    if (action === "reorder") {
+      const { ids } = req.postDataJSON();
+      list.sort((a: any, b: any) => ids.indexOf(a.id) - ids.indexOf(b.id));
     }
-    if (url.pathname.includes("/storage/v1/object/sign/"))
-      return respond({
-        signedURL: "/object/sign/gallery/test.webp?token=test",
-      });
-    if (url.pathname.includes("/storage/v1/object/")) {
-      if (method === "GET")
-        return route.fulfill({
-          contentType: "image/webp",
-          body: fs.readFileSync("public/images/hero.webp"),
-        });
-      return respond({ Key: "uploaded.webp" });
-    }
-    const table = url.pathname.split("/").pop();
-    if (table === "site_settings") {
-      if (method === "POST") settings = body!();
-      return respond(settings);
-    }
-    if (table === "reviews_summary") {
-      if (method === "POST") reviews = body!();
-      return respond(reviews);
-    }
-    if (table === "services" || table === "gallery") {
-      let list = table === "services" ? services : gallery;
-      if (method === "POST") {
-        const record = body!();
+    if (action === "items") {
+      if (method === "DELETE") list = list.filter((x: any) => x.id !== id);
+      else {
+        const record = req.postDataJSON();
         const index = list.findIndex((x: any) => x.id === record.id);
         if (index < 0) list.push(record);
         else list[index] = record;
-      } else if (method === "DELETE") {
-        const id = url.searchParams.get("id")?.replace("eq.", "");
-        list = list.filter((x: any) => x.id !== id);
-        if (table === "services") services = list;
-        else gallery = list;
       }
-      return respond(
-        url.searchParams.get("active") === "eq.true"
-          ? list.filter((x: any) => x.active)
-          : list,
-      );
+      if (name === "services") services = list;
+      else gallery = list;
     }
-    return respond({ message: "Unhandled test request" }, 404);
+    return respond({ ok: true });
   });
   return {
     getServices: () => services,
@@ -132,10 +101,10 @@ async function backend(page: Page, admin = true) {
     },
   };
 }
-async function login(page: Page) {
+async function login(page: Page, password = "test-password") {
   await page.goto("/admin");
-  await page.getByLabel("Email address").fill("admin@example.test");
-  await page.getByLabel("Password", { exact: true }).fill("test-password");
+  await page.getByLabel("Username").fill("test-owner");
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
 }
 test("cinema is one pinned story and ends in normal content", async ({
@@ -338,7 +307,7 @@ test("admin login, service CRUD/reordering, uploads, content publication, logout
   await page.getByLabel("Business name").fill("Pink Passion Studio");
   await page.getByRole("button", { name: "Save & publish" }).click();
   await expect(page.getByText("Changes published.")).toBeVisible();
-  expect(api.getSettings().content.business.name).toBe("Pink Passion Studio");
+  expect(api.getSettings().business.name).toBe("Pink Passion Studio");
   await page.getByRole("button", { name: "Services", exact: true }).click();
   await page.getByRole("button", { name: "Add service" }).click();
   await page.getByLabel("Title / image description").fill("Test Facial");
@@ -398,13 +367,13 @@ test("admin login, service CRUD/reordering, uploads, content publication, logout
     page.getByText("No gallery yet.", { exact: false }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
-  await expect(page.getByLabel("Email address")).toBeVisible();
+  await expect(page.getByLabel("Username")).toBeVisible();
 });
-test("unauthorized account cannot open admin dashboard", async ({ page }) => {
-  await backend(page, false);
-  await login(page);
+test("wrong password cannot open admin dashboard", async ({ page }) => {
+  await backend(page);
+  await login(page, "wrong-password");
   await expect(
-    page.getByRole("heading", { name: "Admin access required" }),
+    page.getByText("Incorrect username or password."),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Save & publish" }),
@@ -480,7 +449,7 @@ test("About shop photo persists in admin and remains editable", async ({
     .fill("https://www.google.com/maps/embed?pb=verified-owner-map");
   await page.getByRole("button", { name: "Save & publish" }).click();
   await expect(page.getByText("Changes published.")).toBeVisible();
-  expect(api.getSettings().content.business.mapEmbedUrl).toBe(
+  expect(api.getSettings().business.mapEmbedUrl).toBe(
     "https://www.google.com/maps/embed?pb=verified-owner-map",
   );
   await page.getByRole("button", { name: "About", exact: true }).click();
@@ -495,7 +464,7 @@ test("About shop photo persists in admin and remains editable", async ({
     .fill("Pink Passion reception and styling chairs");
   await page.getByRole("button", { name: "Save & publish" }).click();
   await expect(page.getByText("Changes published.")).toBeVisible();
-  expect(api.getSettings().content.about.image).toMatch(
+  expect(api.getSettings().about.image).toMatch(
     /^storage:site-assets\//,
   );
   await page.goto("/about");
