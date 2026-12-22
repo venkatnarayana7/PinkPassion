@@ -109,7 +109,8 @@ export function Modal({
     return () => {
       document.body.style.overflow = previous;
       d.close();
-      focused?.focus();
+      // Scrolling to the focused control would send visitors back into the intro.
+      focused?.focus({ preventScroll: true });
     };
   }, []);
   return (

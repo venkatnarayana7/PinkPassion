@@ -126,4 +126,6 @@ Matched html/body/root backgrounds to the dark footer and disabled vertical over
 ## 22 December 2026 — Cloudflare backend
 - Supabase was replaced by Cloudflare Pages Functions, D1 and KV. Supabase notes above are history.
 - 30 checks passed against the real API with local D1/KV: login, logout, refused access without a login, cross-site blocking, editing, reordering, photo upload/serving/deletion.
-- Mocked browser suite: admin tests pass. Three older tests still fail: two are blocked by the enquiry popup and one expects an earlier About layout.
+- Mocked browser suite: all 17 tests pass (the screen-size test is now one per width) after updating them for the enquiry popup and the current About layout.
+- Closing the enquiry popup no longer scrolls visitors back into the intro.
+- Dependency audit: 0 known vulnerabilities after updating Vite, React Router and source-map-js.

@@ -101,6 +101,14 @@ async function backend(page: Page) {
     },
   };
 }
+async function closeEnquiryPopup(page: Page) {
+  const popup = page.locator("dialog.hero-enquiry-modal");
+  await expect(popup).toBeVisible();
+  const before = await page.evaluate(() => scrollY);
+  await popup.getByRole("button", { name: "Just browsing?" }).click();
+  await expect(popup).toHaveCount(0);
+  expect(await page.evaluate(() => scrollY)).toBe(before);
+}
 async function login(page: Page, password = "test-password") {
   await page.goto("/admin");
   await page.getByLabel("Username").fill("test-owner");
@@ -135,7 +143,7 @@ test("cinema is one pinned story and ends in normal content", async ({
     ),
   ).toBeGreaterThan(0.8);
   await page.getByRole("button", { name: "Skip intro" }).click();
-  await page.waitForTimeout(1000);
+  await closeEnquiryPopup(page);
   await expect(
     page.getByRole("heading", { name: "Your Beauty Our Passion" }),
   ).toBeVisible();
@@ -173,12 +181,10 @@ test("cinema is one pinned story and ends in normal content", async ({
   await page.screenshot({ path: "test-results/desktop-services.png" });
   expect(errors).toEqual([]);
 });
-test("responsive layouts and mobile menu across requested widths", async ({
-  page,
-}) => {
-  test.setTimeout(90000);
-  await backend(page);
-  for (const width of [360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+for (const width of [360, 390, 430, 768, 1024, 1280, 1440, 1920])
+  test(`responsive layout and menu at ${width}px`, async ({ page }) => {
+    test.setTimeout(60000);
+    await backend(page);
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.getByRole("button", { name: "Skip intro" }).click();
@@ -190,6 +196,7 @@ test("responsive layouts and mobile menu across requested widths", async ({
     ).toBeTruthy();
     if (width === 390) {
       await page.screenshot({ path: "test-results/mobile-hero.png" });
+      await closeEnquiryPopup(page);
       await page.getByRole("button", { name: "Open navigation" }).click();
       await expect(
         page.getByRole("dialog", { name: "Navigation" }),
@@ -223,8 +230,7 @@ test("responsive layouts and mobile menu across requested widths", async ({
         )
         .toBeTruthy();
     }
-  }
-});
+  });
 test("reduced motion presents final hero immediately", async ({ page }) => {
   await backend(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -483,6 +489,7 @@ test("focused homepage, dedicated pages, legal links and approved testimonials",
   await page.goto("/");
   await expect(page.locator("#about")).toHaveCount(0);
   await expect(page.locator("#contact")).toHaveCount(0);
+  await closeEnquiryPopup(page);
   await expect(page.locator(".appointment-panel")).toHaveCount(0);
   await expect(page.locator(".testimonial")).toHaveCount(0);
   await page
@@ -534,7 +541,7 @@ test("bespoke About and Bridal pages lead to a WhatsApp consultation", async ({
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/about");
   await expect(page.locator(".about-editorial")).toBeVisible();
-  await expect(page.locator(".about-visit .premium-map")).toBeAttached();
+  await expect(page.locator(".about-visit")).toContainText("CPHX+X2 Thimmapuram");
   await expect(page.locator(".trust-strip,.cta-section")).toHaveCount(0);
   await page.screenshot({
     path: "test-results/about-current.png",
