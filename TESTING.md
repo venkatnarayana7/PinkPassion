@@ -104,3 +104,21 @@ No live Supabase project, real admin credentials, Cloudflare/GitHub access, fina
 
 ## Hero popup and service card correction — 26 October 2026
 Production build passed. Browser verified automatic opening after Skip Intro, Escape dismissal, and manual reopening with the hero Book Appointment button. Compact dialog and smaller six-column homepage service cards visually checked on desktop. Mobile CSS updated; device-level mobile testing remains outstanding. No WhatsApp message sent.
+
+## 22 December 2026 — link, navigation and footer refinement
+- Browser checked homepage footer at document end: no header overlap, dark footer reaches the bottom, no horizontal overflow at 1348px.
+- Verified signature hover labels and Hair Care & Styling navigation to the correct filtered services route.
+- Verified active navigation pill, no active underline and no computed underlined anchors on Services.
+- Added two-column mobile service links below the wordmark, responsive footer columns and reduced-motion handling. Mobile device/browser viewport QA remains outstanding in this environment.
+- Existing backend configuration requirements remain unchanged.
+
+## Page-edge and corner contact fix
+Matched html/body/root backgrounds to the dark footer and disabled vertical overscroll bounce. Kept normal content ivory. Removed the agency-credit arrow. Added an accessible fixed WhatsApp link using the globally editable number, with safe-area spacing and modal suppression. Production build passed; Mac trackpad overscroll needs confirmation on the affected device.
+
+
+## Footer boundary correction — 2026-12-22
+- Production build passed.
+- Browser check: back-to-top control absent; WhatsApp remains visible.
+- At bottom, footer ends at document height (within subpixel rounding); no trailing content area.
+- At top after upward scrolling, intro starts at y=0; root and body use dark backgrounds and overscroll is disabled.
+- Native macOS rubber-band behavior was not directly emulated.

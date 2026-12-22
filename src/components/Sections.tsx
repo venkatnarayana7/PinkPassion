@@ -17,7 +17,6 @@ import {
   Instagram,
   Facebook,
   Youtube,
-  ArrowUp,
 } from "lucide-react";
 import { useContent } from "../lib/content";
 import { categories, categoryDescriptions, images } from "../lib/defaults";
@@ -26,6 +25,7 @@ import { Brand, Eyebrow, Picture } from "./UI";
 import { links } from "./Navbar";
 import { AppointmentForm } from "./AppointmentForm";
 import { LocationMap } from "./LocationMap";
+import { FooterSignature } from "./FooterSignature";
 import { StoryFilm } from "./StoryFilm";
 const icons = [Flower2, Scissors, Sparkles, Heart, Gem, Flower2];
 export function Services({ full = false }: { full?: boolean }) {
@@ -438,6 +438,7 @@ export function Footer() {
           <span className="footer-ladies">EXCLUSIVELY FOR LADIES</span>
         </div>
       </div>
+      <FooterSignature />
       <div className="footer-bottom">
         <span>© 2026 Pink Passion Beauty Parlour. All rights reserved.</span>
         <nav className="footer-legal" aria-label="Legal information">
@@ -446,23 +447,10 @@ export function Footer() {
           
         </nav>
         <div className="footer-attribution">
-          <a className="agency-credit" href="https://coderrorsolutions.in" target="_blank" rel="noopener noreferrer"><span>Designed by</span><img src="/images/coderror-logo.jpg" alt="" width="32" height="32" loading="lazy" /><strong>Coderror Solutions</strong><ArrowUpRight size={13} /></a>
+          <a className="agency-credit" href="https://coderrorsolutions.in" target="_blank" rel="noopener noreferrer"><span>Designed by</span><img src="/images/coderror-logo.jpg" alt="" width="32" height="32" loading="lazy" /><strong>Coderror Solutions</strong></a>
         </div>
       </div>
-      <button
-        className="back-to-top"
-        aria-label="Back to top"
-        onClick={() =>
-          window.scrollTo({
-            top: 0,
-            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-              ? "instant"
-              : "smooth",
-          })
-        }
-      >
-        <ArrowUp size={17} />
-      </button>
+
     </footer>
   );
 }

@@ -12,7 +12,8 @@ export const links = [
 ];
 export function Navbar() {
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(false),
+  const [atFooter, setAtFooter] = useState(false),
+    [open, setOpen] = useState(false),
     [visible, setVisible] = useState(pathname !== "/"),
     [dark, setDark] = useState(pathname === "/" || pathname === "/bridal");
   useEffect(() => {
@@ -37,11 +38,18 @@ export function Navbar() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, [pathname]);
+  useEffect(() => {
+    const footer = document.querySelector(".premium-footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(([entry]) => setAtFooter(entry.isIntersecting), { rootMargin: "0px 0px -35% 0px" });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [pathname]);
   return (
     <>
       <header
-        className={`nav-shell ${visible ? "is-visible" : ""} ${dark ? "glass-dark" : "glass-light"}`}
-        inert={!visible}
+        className={`nav-shell ${visible && !atFooter ? "is-visible" : ""} ${dark ? "glass-dark" : "glass-light"}`}
+        inert={!visible || atFooter}
       >
         <Link to="/" aria-label="Pink Passion home">
           <Brand />

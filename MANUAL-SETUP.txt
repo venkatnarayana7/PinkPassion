@@ -1,5 +1,5 @@
 PINK PASSION — MANUAL SETUP AND HANDOVER
-Updated: 15 October 2026
+Updated: 22 December 2026
 
 WHAT IS READY / WHAT IS STILL REQUIRED
 The source contains the React website, scroll intro, editable admin, image uploads,
@@ -139,8 +139,8 @@ Check at 360px, 390px, tablet and desktop widths:
   approve them and obtain local legal advice as appropriate; no legal guarantee.
 - Confirm canonical URLs, /robots.txt and /sitemap.xml use the final domain.
 - Verify HTTPS and direct links to /about, /services, /contact and /admin.
-The previous browser tests used mocked backend responses. Recent UI changes were
-build-checked but have not received fresh browser verification. Run the live checks.
+The previous browser tests used mocked backend responses. The latest footer/top boundary changes were checked in a desktop browser.
+Live Supabase verification and device acceptance checks remain required.
 
 9. TROUBLESHOOTING AND MAINTENANCE
 npm run build must succeed before deploying. For automated frontend tests see
@@ -171,3 +171,11 @@ name, phone and an optional message, and uses the global WhatsApp number.
 Nothing is sent until the visitor continues and sends from WhatsApp.
 The full Contact page retains multiple service selection and appointment fields.
 Check mobile at 360, 390 and 430px with the keyboard open before final launch.
+
+22 DECEMBER UPDATE — NAVIGATION AND FOOTER
+Links use soft rounded hover backgrounds instead of underlines. The active header
+page uses a blush pill. The header moves out of view as the footer enters view.
+The footer has a striped brand signature revealed by normal scrolling. Hover or
+keyboard focus highlights a service band; clicking opens its filtered Services
+page. On mobile these links become separate touch-friendly buttons. Reduced-motion
+preferences show the complete wordmark. Business name changes also update it.

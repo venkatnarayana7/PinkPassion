@@ -21,6 +21,7 @@ import {
   Story,
   Trust,
 } from "./components/Sections";
+import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
 import { Gallery } from "./components/Gallery";
 import { useContent } from "./lib/content";
 const Admin = lazy(() => import("./admin/Admin"));
@@ -167,6 +168,7 @@ function PublicSite() {
         </Routes>
       </main>
       <Footer />
+      <FloatingWhatsApp />
       {story && <Story onClose={() => setStory(false)} />}
     </>
   );

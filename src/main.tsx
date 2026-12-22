@@ -48,3 +48,5 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 import "./architecture.css";
 
 import "./polish.css";
+
+import "./finishing.css";
